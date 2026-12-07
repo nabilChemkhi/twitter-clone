@@ -1,42 +1,39 @@
-import type { Tweet } from "@/types/tweet";
 import Link from "next/link";
+import type { TweetData } from "@/types/tweet";
 
 interface TweetCardProps {
-    tweet: Tweet;
+  tweet: TweetData;
 }
 
 export default function TweetCard({ tweet }: TweetCardProps) {
-    return (
-        <article className="flex gap-3 p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors">
-            <div className="w-10 h-10 shrink-0 rounded-full bg-sky-500 text-white flex items-center justify-center font-bold">
-                {tweet.userId}
-            </div>
+  const initial = tweet.author.charAt(0).toUpperCase();
+  const date = new Date(tweet.createdAt).toLocaleString("de-DE", {
+    dateStyle: "short",
+    timeStyle: "short",
+    timeZone: "Europe/Berlin",
+  });
 
-            <div className="flex-1">
-                <p className="font-bold">
-                    User {tweet.userId}{" "}
-                    <span className="font-normal text-gray-500">@user{tweet.userId}</span>
-                </p>
+  return (
+    <article className="flex gap-3 p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors">
+      <div className="w-10 h-10 shrink-0 rounded-full bg-sky-500 text-white flex items-center justify-center font-bold">
+        {initial}
+      </div>
 
-                <Link href={`/tweet/${tweet.id}`} className="block">
-                    <p className="font-semibold mt-1">{tweet.title}</p>
-                    <p className="text-gray-800">{tweet.body}</p>
-                </Link>
+      <div className="flex-1 min-w-0">
+        <p className="font-bold">
+          {tweet.author}{" "}
+          <span className="font-normal text-gray-500 text-sm">· {date}</span>
+        </p>
 
-                <div className="flex flex-wrap gap-2 mt-2">
-                    {tweet.tags.map((tag) => (
-                        <span key={tag} className="text-sky-600 text-sm">
-                            #{tag}
-                        </span>
-                    ))}
-                </div>
+        <Link href={`/tweet/${tweet.id}`} className="block mt-1">
+          <p className="text-gray-800 break-words">{tweet.content}</p>
+        </Link>
 
-                <div className="flex gap-6 mt-3 text-sm text-gray-500">
-                    <span>❤️ {tweet.reactions.likes}</span>
-                    <span>👎 {tweet.reactions.dislikes}</span>
-                    <span>👁️ {tweet.views}</span>
-                </div>
-            </div>
-        </article>
-    );
+        <div className="flex gap-6 mt-3 text-sm text-gray-500">
+          <span>👍 {tweet.upvotes}</span>
+          <span>👎 {tweet.downvotes}</span>
+        </div>
+      </div>
+    </article>
+  );
 }

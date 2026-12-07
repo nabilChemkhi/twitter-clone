@@ -1,19 +1,8 @@
-export interface Tweet {
-  id: number;
-  title: string;
-  body: string;
-  tags: string[];
-  reactions: {
-    likes: number;
-    dislikes: number;
-  };
-  views: number;
-  userId: number;
-}
-
-export interface TweetsResponse {
-  posts: Tweet[];
-  total: number;
-  skip: number;
-  limit: number;
+export interface TweetData {
+  id: string;
+  content: string;
+  author: string;
+  upvotes: number;
+  downvotes: number;
+  createdAt: string;
 }
