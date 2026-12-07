@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { TweetData } from "@/types/tweet";
+import TweetActions from "@/components/TweetActions";
 
 interface TweetCardProps {
   tweet: TweetData;
@@ -29,10 +30,7 @@ export default function TweetCard({ tweet }: TweetCardProps) {
           <p className="text-gray-800 break-words">{tweet.content}</p>
         </Link>
 
-        <div className="flex gap-6 mt-3 text-sm text-gray-500">
-          <span>👍 {tweet.upvotes}</span>
-          <span>👎 {tweet.downvotes}</span>
-        </div>
+         <TweetActions id={tweet.id} upvotes={tweet.upvotes} downvotes={tweet.downvotes} />
       </div>
     </article>
   );
