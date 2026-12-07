@@ -16,7 +16,7 @@ const TweetSchema = new Schema<ITweet>(
       required: true,
       maxlength: [280, "Tweet cannot be more than 280 characters"],
     },
-    author: { type: String, default: "anonymous" },
+        author: { type: String, required: true, trim: true },
     upvotes: { type: Number, default: 0 },
     downvotes: { type: Number, default: 0 },
   },
