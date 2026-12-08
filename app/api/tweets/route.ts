@@ -1,5 +1,6 @@
 import { makeSureDbIsReady } from "@/lib/db";
 import { Tweet } from "@/models/Tweet";
+import { getAuthUser } from "@/lib/auth";
 
 // GET /api/tweets → all tweets, newest first
 export async function GET() {
@@ -14,12 +15,22 @@ export async function GET() {
 
 // POST /api/tweets → create a new tweet
 export async function POST(request: Request) {
+  const authUser = await getAuthUser();
+  if (!authUser) {
+    return Response.json({ error: "You must be logged in to tweet" }, { status: 401 });
+  }
+
   await makeSureDbIsReady();
-  const body: { content?: string; author?: string } = await request.json();
+  const body: { content?: unknown } = await request.json();
+
+  if (typeof body.content !== "string") {
+    return Response.json({ error: "Content is required" }, { status: 400 });
+  }
+
   try {
     const tweet = await Tweet.create({
       content: body.content,
-      author: body.author,
+      author: authUser.username,
     });
     return Response.json(tweet, { status: 201 });
   } catch (error) {
