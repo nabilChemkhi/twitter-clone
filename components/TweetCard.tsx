@@ -18,9 +18,7 @@ export default function TweetCard({ tweet }: TweetCardProps) {
       <div className="flex-1 min-w-0">
         <p className="truncate">
           <span className="font-bold">{tweet.author}</span>{" "}
-          <span className="text-gray-500">
-            @{tweet.author} · {timeAgo(tweet.createdAt)}
-          </span>
+          <span className="text-gray-500">· {timeAgo(tweet.createdAt)}</span>
         </p>
 
         <Link href={`/tweet/${tweet.id}`} className="block mt-1">
