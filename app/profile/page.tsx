@@ -3,6 +3,8 @@ import TweetCard from "@/components/TweetCard";
 import { getAuthUser } from "@/lib/auth";
 import { getTweetsByAuthor } from "@/lib/tweets";
 import { getJoinedDate } from "@/lib/users";
+import Avatar from "@/components/Avatar";
+
 
 export default async function ProfilePage() {
   const authUser = await getAuthUser();
@@ -23,9 +25,7 @@ export default async function ProfilePage() {
       <div className="h-32 bg-gradient-to-r from-sky-400 to-sky-600" />
 
       <div className="px-4 pb-4 border-b border-gray-200">
-        <div className="w-24 h-24 -mt-12 rounded-full border-4 border-white bg-sky-500 text-white flex items-center justify-center text-4xl font-bold">
-          {authUser.username.charAt(0).toUpperCase()}
-        </div>
+               <Avatar name={authUser.username} size="lg" className="-mt-12 border-4 border-white" />
 
         <h1 className="text-2xl font-extrabold mt-3">@{authUser.username}</h1>
         {joinedText && <p className="text-gray-500 mt-1">📅 Joined {joinedText}</p>}

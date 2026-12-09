@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import Avatar from "@/components/Avatar";
 
 const MAX_LENGTH = 280;
 
@@ -62,9 +63,7 @@ export default function TweetForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex gap-3 border border-gray-200 p-4 mb-4">
-      <div className="w-10 h-10 shrink-0 rounded-full bg-sky-500 text-white flex items-center justify-center font-bold">
-        {user.username.charAt(0).toUpperCase()}
-      </div>
+            <Avatar name={user.username} />
 
       <div className="flex-1 min-w-0">
         <textarea
