@@ -28,6 +28,7 @@ export default function TweetCard({ tweet }: TweetCardProps) {
         <TweetActions
           id={tweet.id}
           author={tweet.author}
+          content={tweet.content}
           upvotes={tweet.upvotes}
           downvotes={tweet.downvotes}
           myVote={tweet.myVote}

@@ -5,6 +5,7 @@ export interface ITweet {
   author: string;
   upvotedBy: string[];
   downvotedBy: string[];
+  reportedBy: string[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -19,6 +20,7 @@ const TweetSchema = new Schema<ITweet>(
     author: { type: String, required: true, trim: true },
     upvotedBy: { type: [String], default: [] },
     downvotedBy: { type: [String], default: [] },
+    reportedBy: { type: [String], default: [] },
   },
   { timestamps: true }
 );

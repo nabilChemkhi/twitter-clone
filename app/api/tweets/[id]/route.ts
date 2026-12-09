@@ -72,3 +72,42 @@ export async function DELETE(_request: Request, { params }: Context) {
   await tweet.deleteOne();
   return Response.json({ message: "Tweet deleted" });
 }
+
+// PUT /api/tweets/<id>  body: { "content": "..." }  (login required, only the author)
+export async function PUT(request: Request, { params }: Context) {
+  const authUser = await getAuthUser();
+  if (!authUser) {
+    return Response.json({ error: "You must be logged in to edit" }, { status: 401 });
+  }
+
+  await makeSureDbIsReady();
+  const { id } = await params;
+
+  if (!isValidObjectId(id)) {
+    return Response.json({ error: "Invalid tweet id" }, { status: 400 });
+  }
+
+  const { content }: { content?: unknown } = await request.json();
+  if (typeof content !== "string" || content.trim() === "") {
+    return Response.json({ error: "Content is required" }, { status: 400 });
+  }
+
+  const tweet = await Tweet.findById(id);
+  if (!tweet) {
+    return Response.json({ error: "Tweet not found" }, { status: 404 });
+  }
+
+  if (tweet.author !== authUser.username) {
+    return Response.json({ error: "You can only edit your own tweets" }, { status: 403 });
+  }
+
+  tweet.content = content.trim();
+  try {
+    await tweet.save();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Could not update tweet";
+    return Response.json({ error: message }, { status: 400 });
+  }
+
+  return Response.json({ message: "Tweet updated" });
+}
