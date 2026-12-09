@@ -30,7 +30,12 @@ export default function TweetCard({ tweet }: TweetCardProps) {
           <p className="text-gray-800 break-words">{tweet.content}</p>
         </Link>
 
-         <TweetActions id={tweet.id} upvotes={tweet.upvotes} downvotes={tweet.downvotes} />
+        <TweetActions
+          id={tweet.id}
+          author={tweet.author}
+          upvotes={tweet.upvotes}
+          downvotes={tweet.downvotes}
+        />
       </div>
     </article>
   );

@@ -2,19 +2,33 @@
 
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 interface TweetActionsProps {
   id: string;
+  author: string;
   upvotes: number;
   downvotes: number;
 }
 
-export default function TweetActions({ id, upvotes, downvotes }: TweetActionsProps) {
+export default function TweetActions({ id, author, upvotes, downvotes }: TweetActionsProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const { user, logout } = useAuth();
   const [isBusy, setIsBusy] = useState(false);
 
+  const isOwner = user?.username === author;
+
+  async function handleUnauthorized() {
+    await logout();
+    router.push("/login");
+  }
+
   async function vote(type: "up" | "down") {
+    if (!user) {
+      router.push("/login");
+      return;
+    }
     setIsBusy(true);
     try {
       const res = await fetch(`/api/tweets/${id}`, {
@@ -22,6 +36,7 @@ export default function TweetActions({ id, upvotes, downvotes }: TweetActionsPro
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type }),
       });
+      if (res.status === 401) return handleUnauthorized();
       if (res.ok) router.refresh();
     } finally {
       setIsBusy(false);
@@ -33,6 +48,7 @@ export default function TweetActions({ id, upvotes, downvotes }: TweetActionsPro
     setIsBusy(true);
     try {
       const res = await fetch(`/api/tweets/${id}`, { method: "DELETE" });
+      if (res.status === 401) return handleUnauthorized();
       if (res.ok) {
         if (pathname === "/") router.refresh();
         else router.push("/");
@@ -60,14 +76,16 @@ export default function TweetActions({ id, upvotes, downvotes }: TweetActionsPro
       >
         👎 {downvotes}
       </button>
-      <button
-        onClick={remove}
-        disabled={isBusy}
-        aria-label="Delete tweet"
-        className="ml-auto hover:text-red-600 disabled:opacity-50"
-      >
-        🗑️
-      </button>
+      {isOwner && (
+        <button
+          onClick={remove}
+          disabled={isBusy}
+          aria-label="Delete tweet"
+          className="ml-auto hover:text-red-600 disabled:opacity-50"
+        >
+          🗑️
+        </button>
+      )}
     </div>
   );
 }
