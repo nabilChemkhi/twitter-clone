@@ -143,13 +143,7 @@ export default function TweetActions({ id, author, content, upvotes, downvotes,c
       )}
 
       <div className="flex items-center gap-3 text-sm text-gray-500">
-        <Link
-          href={`/tweet/${id}`}
-          aria-label="Comments"
-          className="px-2 py-1 rounded-full hover:bg-sky-50 hover:text-sky-600"
-        >
-          💬 {commentCount}
-        </Link>
+        
         <button
           onClick={() => vote("up")}
           disabled={isBusy}
@@ -172,6 +166,13 @@ export default function TweetActions({ id, author, content, upvotes, downvotes,c
         >
           👎 {downvotes}
         </button>
+        <Link
+          href={`/tweet/${id}`}
+          aria-label="Comments"
+          className="px-2 py-1 rounded-full hover:bg-sky-50 hover:text-sky-600"
+        >
+          💬 {commentCount}
+        </Link>
 
        <div className="absolute top-3 right-3">
           <button
