@@ -2,6 +2,7 @@ import { isValidObjectId } from "mongoose";
 import { getAuthUser } from "@/lib/auth";
 import { makeSureDbIsReady } from "@/lib/db";
 import { Tweet } from "@/models/Tweet";
+import { Comment } from "@/models/Comment";
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -69,7 +70,8 @@ export async function DELETE(_request: Request, { params }: Context) {
     return Response.json({ error: "You can only delete your own tweets" }, { status: 403 });
   }
 
-  await tweet.deleteOne();
+    await tweet.deleteOne();
+  await Comment.deleteMany({ tweetId: tweet._id });
   return Response.json({ message: "Tweet deleted" });
 }
 
