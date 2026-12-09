@@ -32,6 +32,13 @@ export async function getTweets(): Promise<TweetData[]> {
   return docs.map((doc) => toTweetData(doc, authUser?.username ?? null));
 }
 
+export async function getTweetsByAuthor(author: string): Promise<TweetData[]> {
+  await makeSureDbIsReady();
+  const authUser = await getAuthUser();
+  const docs = await Tweet.find({ author }).sort({ createdAt: -1 }).lean<TweetDoc[]>();
+  return docs.map((doc) => toTweetData(doc, authUser?.username ?? null));
+}
+
 export async function getTweet(id: string): Promise<TweetData | null> {
   await makeSureDbIsReady();
   if (!isValidObjectId(id)) return null;

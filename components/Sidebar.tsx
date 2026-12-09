@@ -3,6 +3,7 @@ import UserMenu from "@/components/UserMenu";
 
 const links = [
   { href: "/", label: "Home", icon: "🏠" },
+  { href: "/profile", label: "Profile", icon: "👤" },
 ];
 
 export default function Sidebar() {
