@@ -164,7 +164,7 @@ export default function TweetActions({ id, author, content, upvotes, downvotes, 
           👎 {downvotes}
         </button>
 
-        <div className="relative ml-auto">
+       <div className="absolute top-3 right-3">
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="More options"

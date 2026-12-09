@@ -13,6 +13,7 @@ export default function TweetCard({ tweet }: TweetCardProps) {
 
   return (
     <article className="flex gap-3 p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors">
+           <p className="truncate pr-8"></p>
             <Avatar name={tweet.author} />
 
       <div className="flex-1 min-w-0">
