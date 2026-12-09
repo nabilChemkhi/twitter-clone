@@ -15,4 +15,19 @@ export async function getComments(tweetId: string): Promise<CommentData[]> {
     content: doc.content,
     createdAt: doc.createdAt.toISOString(),
   }));
+
+  
+}
+
+
+export async function getCommentCounts(tweetIds: Types.ObjectId[]): Promise<Map<string, number>> {
+  await makeSureDbIsReady();
+  if (tweetIds.length === 0) return new Map();
+
+  const rows = await Comment.aggregate<{ _id: Types.ObjectId; count: number }>([
+    { $match: { tweetId: { $in: tweetIds } } },
+    { $group: { _id: "$tweetId", count: { $sum: 1 } } },
+  ]);
+
+  return new Map(rows.map((row) => [row._id.toString(), row.count]));
 }

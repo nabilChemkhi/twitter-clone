@@ -29,6 +29,7 @@ export default function TweetCard({ tweet }: TweetCardProps) {
           content={tweet.content}
           upvotes={tweet.upvotes}
           downvotes={tweet.downvotes}
+          commentCount={tweet.commentCount}
           myVote={tweet.myVote}
         />
       </div>

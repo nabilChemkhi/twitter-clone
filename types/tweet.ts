@@ -6,6 +6,7 @@ export interface TweetData {
   author: string;
   upvotes: number;
   downvotes: number;
+    commentCount: number;
   myVote: Vote;
   createdAt: string;
 }

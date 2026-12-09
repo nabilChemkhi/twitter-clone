@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import type { Vote } from "@/types/tweet";
+import Link from "next/link";
 
 const MAX_LENGTH = 280;
 
@@ -13,10 +14,11 @@ interface TweetActionsProps {
   content: string;
   upvotes: number;
   downvotes: number;
+  commentCount: number;
   myVote: Vote;
 }
 
-export default function TweetActions({ id, author, content, upvotes, downvotes, myVote }: TweetActionsProps) {
+export default function TweetActions({ id, author, content, upvotes, downvotes,commentCount, myVote }: TweetActionsProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { user, logout } = useAuth();
@@ -141,6 +143,13 @@ export default function TweetActions({ id, author, content, upvotes, downvotes, 
       )}
 
       <div className="flex items-center gap-3 text-sm text-gray-500">
+        <Link
+          href={`/tweet/${id}`}
+          aria-label="Comments"
+          className="px-2 py-1 rounded-full hover:bg-sky-50 hover:text-sky-600"
+        >
+          💬 {commentCount}
+        </Link>
         <button
           onClick={() => vote("up")}
           disabled={isBusy}
