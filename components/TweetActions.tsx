@@ -3,15 +3,17 @@
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import type { Vote } from "@/types/tweet";
 
 interface TweetActionsProps {
   id: string;
   author: string;
   upvotes: number;
   downvotes: number;
+  myVote: Vote;
 }
 
-export default function TweetActions({ id, author, upvotes, downvotes }: TweetActionsProps) {
+export default function TweetActions({ id, author, upvotes, downvotes, myVote }: TweetActionsProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { user, logout } = useAuth();
@@ -59,12 +61,15 @@ export default function TweetActions({ id, author, upvotes, downvotes }: TweetAc
   }
 
   return (
-    <div className="flex gap-6 mt-3 text-sm text-gray-500">
+    <div className="flex gap-3 mt-3 text-sm text-gray-500">
       <button
         onClick={() => vote("up")}
         disabled={isBusy}
         aria-label="Upvote"
-        className="hover:text-green-600 disabled:opacity-50"
+        aria-pressed={myVote === "up"}
+        className={`px-2 py-1 rounded-full disabled:opacity-50 ${
+          myVote === "up" ? "bg-green-100 text-green-700 font-bold" : "hover:bg-green-50 hover:text-green-600"
+        }`}
       >
         👍 {upvotes}
       </button>
@@ -72,7 +77,10 @@ export default function TweetActions({ id, author, upvotes, downvotes }: TweetAc
         onClick={() => vote("down")}
         disabled={isBusy}
         aria-label="Downvote"
-        className="hover:text-red-600 disabled:opacity-50"
+        aria-pressed={myVote === "down"}
+        className={`px-2 py-1 rounded-full disabled:opacity-50 ${
+          myVote === "down" ? "bg-red-100 text-red-700 font-bold" : "hover:bg-red-50 hover:text-red-600"
+        }`}
       >
         👎 {downvotes}
       </button>
@@ -81,7 +89,7 @@ export default function TweetActions({ id, author, upvotes, downvotes }: TweetAc
           onClick={remove}
           disabled={isBusy}
           aria-label="Delete tweet"
-          className="ml-auto hover:text-red-600 disabled:opacity-50"
+          className="ml-auto px-2 py-1 rounded-full hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
         >
           🗑️
         </button>

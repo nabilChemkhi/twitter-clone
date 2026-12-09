@@ -8,9 +8,10 @@ export default function UserMenu() {
   const { user, isLoading, logout } = useAuth();
   const router = useRouter();
 
-  async function handleLogout() {
+   async function handleLogout() {
     await logout();
     router.push("/");
+    router.refresh();
   }
 
   if (isLoading) return null;
