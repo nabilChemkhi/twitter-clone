@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import Avatar from "@/components/Avatar";
 
 export default function UserMenu() {
   const { user, isLoading, logout } = useAuth();
@@ -29,9 +30,7 @@ export default function UserMenu() {
 
   return (
     <div className="flex items-center gap-3">
-      <div className="w-10 h-10 shrink-0 rounded-full bg-sky-500 text-white flex items-center justify-center font-bold">
-        {user.username.charAt(0).toUpperCase()}
-      </div>
+            <Avatar name={user.username} />
       <p className="hidden md:block flex-1 min-w-0 font-bold truncate">@{user.username}</p>
       <button onClick={handleLogout} className="text-sm text-gray-500 hover:text-red-600">
         Log out
