@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import Logo from "@/components/Logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,7 +38,9 @@ export default function LoginPage() {
 
   return (
     <main className="max-w-sm mx-auto px-4 py-12">
-      <p className="text-5xl mb-6">🐦</p>
+            <div className="mb-6">
+        <Logo size={56} showName={false} />
+      </div>
       <h1 className="text-3xl font-extrabold mb-2">
         {isRegister ? "Join today." : "Happening now"}
       </h1>
